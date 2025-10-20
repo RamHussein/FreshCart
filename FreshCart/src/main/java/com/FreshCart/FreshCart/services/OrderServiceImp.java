@@ -33,6 +33,7 @@ public class OrderServiceImp implements OrderService {
 
     @Override
     @Transactional
+
     public void submitOrder(OrderRequest orderRequest) {
         User user = findAutheticatedUser.getAuthenticatedUser();
         Cart cart = cartRepository.findByUserId(user.getId()).orElseThrow(() -> new RuntimeException("No cart found"));
